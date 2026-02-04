@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Loading Presentation...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    #countdown {
+      font-size: 48px;
+    }
+
+    #blackScreen {
+      display: none;
+      width: 100%;
+      height: 100%;
+      background: black;
+    }
+
+    video {
+      display: none;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="countdown">Starting in 10</div>
+
+  <div id="blackScreen"></div>
+
+  <video id="video" src="video.mp4" playsinline></video>
+
+  <audio id="beep" src="beep.mp3"></audio>
+
+  <script>
+    let time = 10;
+    const countdown = document.getElementById("countdown");
+    const blackScreen = document.getElementById("blackScreen");
+    const video = document.getElementById("video");
+    const beep = document.getElementById("beep");
+
+    const timer = setInterval(() => {
+      time--;
+      countdown.innerText = "Starting in " + time;
+
+      if (time === 0) {
+        clearInterval(timer);
+
+        // hide countdown
+        countdown.style.display = "none";
+
+        // show black screen
+        blackScreen.style.display = "block";
+
+        // play beep
+        beep.play();
+
+        // after 2 sec start video
+        setTimeout(() => {
+          blackScreen.style.display = "none";
+          video.style.display = "block";
+          video.play();
+        }, 2000);
+      }
+    }, 1000);
+  </script>
+
+</body>
+</html>
